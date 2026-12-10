@@ -6,7 +6,7 @@
 > - the release archive has the extensions `quack` and `httpfs` for Linux in `duckdb_extensions/`. Load them in Init SQL without network access:
 >   `SET autoinstall_known_extensions=false; SET extension_directory='<plugin directory>/duckdb_extensions'; LOAD quack; LOAD httpfs;`
 >
-> - no binary for macOS on Apple Silicon: GitHub gave the fork no `macos-15` runner, so CI does not build it. Grafana in Docker on such a Mac uses the `linux_arm64` binary.
+> - binaries for Linux only (`linux_amd64`, `linux_arm64`): Grafana runs in a container. Grafana in Docker on a Mac uses the Linux binary.
 >
 > The plugin id stays `motherduck-duckdb-datasource`. Releases are on the [releases page](https://github.com/intergalactic-planb/grafana-duckdb-datasource/releases) of this fork.
 
