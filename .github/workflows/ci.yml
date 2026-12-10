@@ -240,6 +240,9 @@ jobs:
           mkdir -p dist
           cp -r all-artifacts/final-dist/* dist/
 
+      - name: Add DuckDB extensions for Linux
+        run: ./scripts/fetch-duckdb-extensions.sh dist
+
       - name: Check for E2E
         id: check-for-e2e
         run: |

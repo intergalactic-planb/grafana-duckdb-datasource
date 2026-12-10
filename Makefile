@@ -1,7 +1,7 @@
 # Set VERSION to run against a published release instead of a local build,
 # e.g. `make dev VERSION=v0.4.5`.
 VERSION ?=
-GO_IMAGE ?= golang:1.25-bookworm
+GO_IMAGE ?= golang:1.26-bookworm
 
 .PHONY: dev dist test test-local clean
 
@@ -18,6 +18,7 @@ ifeq ($(VERSION),)
 		sh -c 'go install github.com/magefile/mage@latest && \
 			case $$(uname -m) in aarch64) target=build:LinuxARM64;; *) target=build:Linux;; esac && \
 			mage -v $$target build:GenerateManifestFile'
+	./scripts/fetch-duckdb-extensions.sh dist
 else
 	docker build -f dist.Dockerfile --build-arg VERSION=$(VERSION) --output dist .
 endif

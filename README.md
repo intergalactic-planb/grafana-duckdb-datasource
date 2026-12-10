@@ -1,5 +1,13 @@
 # Grafana DuckDB Data Source Plugin
 
+> **This fork** of [motherduckdb/grafana-duckdb-datasource](https://github.com/motherduckdb/grafana-duckdb-datasource) reads a DuckDB 2.0.1 server over the Quack protocol. It differs from upstream in three things:
+> - DuckDB 2.0.1 (`duckdb-go` v2.20001.0, taken from upstream PR #125);
+> - a query that fails with `Invalid connection id` (the Quack server restarted) opens the database again, so Init SQL attaches the server again;
+> - the release archive has the extensions `quack` and `httpfs` for Linux in `duckdb_extensions/`. Load them in Init SQL without network access:
+>   `SET autoinstall_known_extensions=false; SET extension_directory='<plugin directory>/duckdb_extensions'; LOAD quack; LOAD httpfs;`
+>
+> The plugin id stays `motherduck-duckdb-datasource`. Releases are on the [releases page](https://github.com/intergalactic-planb/grafana-duckdb-datasource/releases) of this fork.
+
 The DuckDB data source plugin lets you query and visualize DuckDB data in Grafana. DuckDB is an in-process SQL OLAP database management system that provides fast analytics on local files. DuckDB's SQL dialect is derived from PostgreSQL so this plugin works similarly to the Grafana Postgres plugin and works for most SQL queries that would work in Postgres. 
 
 The plugin is built and maintained by [MotherDuck](https://motherduck.com), a data platform that provides a cloud-based serverless DuckDB as a service, with additional features like data sharing, read scaling and more.
