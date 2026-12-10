@@ -1,10 +1,12 @@
 # Grafana DuckDB Data Source Plugin
 
-> **This fork** of [motherduckdb/grafana-duckdb-datasource](https://github.com/motherduckdb/grafana-duckdb-datasource) reads a DuckDB 2.0.1 server over the Quack protocol. It differs from upstream in three things:
+> **This fork** of [motherduckdb/grafana-duckdb-datasource](https://github.com/motherduckdb/grafana-duckdb-datasource) reads a DuckDB 2.0.1 server over the Quack protocol. It differs from upstream in four things:
 > - DuckDB 2.0.1 (`duckdb-go` v2.20001.0, taken from upstream PR #125);
 > - a query that fails with `Invalid connection id` (the Quack server restarted) opens the database again, so Init SQL attaches the server again;
 > - the release archive has the extensions `quack` and `httpfs` for Linux in `duckdb_extensions/`. Load them in Init SQL without network access:
 >   `SET autoinstall_known_extensions=false; SET extension_directory='<plugin directory>/duckdb_extensions'; LOAD quack; LOAD httpfs;`
+>
+> - no binary for macOS on Apple Silicon: GitHub gave the fork no `macos-15` runner, so CI does not build it. Grafana in Docker on such a Mac uses the `linux_arm64` binary.
 >
 > The plugin id stays `motherduck-duckdb-datasource`. Releases are on the [releases page](https://github.com/intergalactic-planb/grafana-duckdb-datasource/releases) of this fork.
 
