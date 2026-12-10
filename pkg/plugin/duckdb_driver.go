@@ -256,11 +256,14 @@ func (d *DuckDBDriver) Connect(ctx context.Context, settings backend.DataSourceI
 
 func (d *DuckDBDriver) Settings(ctx context.Context, settings backend.DataSourceInstanceSettings) sqlds.DriverSettings {
 	return sqlds.DriverSettings{
-		Timeout:        30 * time.Second,
-		FillMode:       &data.FillMissing{Mode: data.FillModeNull},
-		Retries:        3,
-		Pause:          100,
-		RetryOn:        []string{},
+		Timeout:  30 * time.Second,
+		FillMode: &data.FillMissing{Mode: data.FillModeNull},
+		Retries:  3,
+		// sqlds waits Pause seconds, not milliseconds, before each retry.
+		Pause: 1,
+		// A restarted Quack server does not know the old session. On this error sqlds calls Connect again,
+		// which opens a new DuckDB and runs Init SQL (ATTACH) again.
+		RetryOn:        []string{"Invalid connection id"},
 		ForwardHeaders: false,
 		Errors:         false,
 	}
